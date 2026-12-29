@@ -32,6 +32,6 @@ class _CounterState extends State<Counter> {
   @override
   Widget build(BuildContext context) {
     final circles = buildCircles(widget.number.toBinary());
-    return Row(children: circles);
+    return Flexible(child: Row(children: circles));
   }
 }

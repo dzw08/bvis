@@ -9,6 +9,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController _controller = TextEditingController();
+
   int number = 0;
   void increase() {
     setState(() {
@@ -20,6 +22,28 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       number--;
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(() {
+      final String text = _controller.text.toLowerCase();
+      _controller.value = _controller.value.copyWith(
+        text: text,
+        selection: TextSelection(
+          baseOffset: text.length,
+          extentOffset: text.length,
+        ),
+        composing: TextRange.empty,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -36,11 +60,17 @@ class _HomeScreenState extends State<HomeScreen> {
           Counter(number: number),
           SizedBox(height: 16),
           TextFormField(
+            controller: _controller,
             decoration: InputDecoration(
               icon: Icon(Icons.numbers),
               label: Text("Number"),
               hintText: "$number",
             ),
+            onChanged: (value) {
+              setState(() {
+                number = int.tryParse(value) ?? 0;
+              });
+            },
           ),
           SizedBox(height: 16),
           Row(
